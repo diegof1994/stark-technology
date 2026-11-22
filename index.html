@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Servicios — Excavaciones con máquina</title>
+<meta name="description" content="Pozos para pileta, zanjas para cloaca, colocación de caños, pozos ciegos, cimientos y nivelación de terrenos. Cotizá tu obra online al instante.">
+<meta property="og:title" content="Daniel Servicios — Excavaciones con máquina">
+<meta property="og:description" content="Calculá el precio de tu obra en segundos y reservá por WhatsApp.">
+<meta name="theme-color" content="#FF6A13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23FF6A13'/%3E%3Cpath d='M20 30h20v-6h-5l-2-8h-7v8h-6z' fill='%23100E0B'/%3E%3Ccircle cx='24' cy='33' r='4' fill='%23100E0B'/%3E%3Ccircle cx='36' cy='33' r='3.2' fill='%23100E0B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#100E0B;color:#F4EFE6;font-family:Inter,system-ui,sans-serif}
+a{color:#FF8A3D}a:hover{color:#FFB27A}
+.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.disp{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase}
+.arm{transform-box:view-box;transform-origin:135px 100px;animation:dig 3.2s ease-in-out infinite}
+@keyframes dig{0%,100%{transform:rotate(0deg)}45%{transform:rotate(14deg)}60%{transform:rotate(14deg)}}
+.mq{display:flex;gap:48px;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pulse{animation:pu 1.8s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.arm,.mq,.float,.pulse{animation:none}html{scroll-behavior:auto}}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(45deg)}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #FF8A3D;outline-offset:2px}
+.tipo{min-height:64px;padding:12px 14px;border-radius:14px;border:2px solid #CFC5B3;background:#fff;color:#100E0B;font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+.tipo[aria-pressed="true"]{border-color:#100E0B;background:#100E0B;color:#F4EFE6}
+.campo{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.campo input{min-height:54px;padding:0 14px;border-radius:12px;border:2px solid #CFC5B3;background:#fff;font:600 20px Inter,sans-serif;color:#100E0B;width:100%}
+.check{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:12px;background:#fff;border:2px solid #CFC5B3;font-size:15px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#FF6A13}
+.linea{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2E2921;font-size:15px}
+.linea span:first-child{color:#CFC6B6}.linea span:last-child{font-weight:700}
+.cin{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.cin input,.cin textarea{min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid #3A3328;background:#1B1814;color:#F4EFE6;font:500 16px Inter,sans-serif;width:100%}
+.cin textarea{resize:vertical}
+[hidden]{display:none!important}
+@media (max-width:640px){.navl{display:none}}
+@media (max-width:900px){#resultado{position:static!important}}
+</style>
+</head>
+<body>
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(16,14,11,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<nav class="wrap" style="padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F4EFE6" aria-label="Inicio">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FF6A13"></rect><path d="M20 30h20v-6h-5l-2-8h-7v8h-6z" fill="#100E0B"></path><circle cx="24" cy="33" r="4" fill="#100E0B"></circle><circle cx="36" cy="33" r="3.2" fill="#100E0B"></circle><path d="M20 26L13 15L8 27" stroke="#100E0B" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 27l-3 1 2 4 4-1z" fill="#100E0B"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; letter-spacing: 0.5px">DANIEL<span style="color: #FF6A13">·</span>SERVICIOS</span>
+<span style="font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #A89E8C">Excavaciones y movimiento de suelos</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
+<a class="navl" href="#servicios" style="color: #D9D1C3; text-decoration: none">Servicios</a>
+<a class="navl" href="#cotizador" style="color: #D9D1C3; text-decoration: none">Cotizador</a>
+<a class="navl" href="#proceso" style="color: #D9D1C3; text-decoration: none">Cómo trabajamos</a>
+<a class="navl" href="#contacto" style="color: #D9D1C3; text-decoration: none">Contacto</a>
+<a href="#cotizador" style="display: inline-flex; align-items: center; background: #FF6A13; color: #100E0B; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; min-height: 44px">Cotizar ahora</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="top" style="position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 75% 10%, #2B1A0E 0%, #100E0B 60%)">
+<div class="wrap" style="padding-top: 72px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 20px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-size: 13px; font-weight: 600; color: #D9D1C3"><span class="pulse" style="width: 9px; height: 9px; border-radius: 50%; background: #3DDC84"></span><span data-zona>Máquina disponible esta semana</span></p>
+<h1 class="disp" style="margin: 0; font-size: clamp(60px, 8.5vw, 124px); line-height: 0.88; letter-spacing: -1px">Abrimos<br>la tierra.<br><span style="color: #FF6A13">Vos construís.</span></h1>
+<p style="margin: 28px 0 0; font-size: 19px; line-height: 1.6; color: #CFC6B6; max-width: 540px">Pozos para pileta, zanjas para cloaca, colocación de caños, pozos ciegos, cimientos y nivelación. Calculá el precio de tu obra al instante y reservá fecha por WhatsApp.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#cotizador" style="display: inline-flex; align-items: center; gap: 10px; background: #FF6A13; color: #100E0B; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 14px; min-height: 54px">Calcular el precio de mi obra →</a>
+<a href="#servicios" style="display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,0.2); color: #F4EFE6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 14px; min-height: 54px">Ver servicios</a>
+</div>
+</div>
+<!-- Ilustración principal -->
+<figure style="flex: 1 1 520px; min-width: 0; margin: 0; position: relative" role="img" aria-label="Ilustración de una retroexcavadora excavando el pozo de una pileta">
+<div style="border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(180deg,#1C2230 0%,#2A2F3A 55%)">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto" aria-hidden="true">
+<circle cx="270" cy="38" r="16" fill="#FFB27A" opacity="0.5"></circle>
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect>
+<rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<rect x="0" y="178" width="320" height="22" fill="#8A6440"></rect>
+<path d="M18 158 h96 v32 h-96 z" fill="#100E0B"></path>
+<path d="M18 174 h96 v16 h-96 z" fill="#2E8FC4" opacity="0.8"></path>
+<path d="M118 158 q20 -22 40 0 z" fill="#8A6440"></path>
+<g>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect>
+<path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path>
+<path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path>
+<path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path>
+<path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path>
+<circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle>
+<circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm">
+<path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path>
+<path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path>
+<path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path>
+</g>
+</g>
+<path d="M18 150 h96" stroke="#FF6A13" stroke-width="1" stroke-dasharray="3 3"></path>
+<text x="66" y="146" fill="#FFFFFF" font-size="9" font-family="Inter" font-weight="700" text-anchor="middle">8 × 4 m</text>
+</svg>
+</div>
+<div class="float" style="position: absolute; left: -12px; bottom: 28px; background: rgba(16,14,11,0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px 18px">
+<div style="font-size: 12px; color: #A89E8C">Pileta 8 × 4 × 1,6 m</div>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 30px">51,2 m³</div>
+</div>
+<div class="float" style="position: absolute; right: -8px; top: 24px; background: #FF6A13; color: #100E0B; border-radius: 16px; padding: 14px 18px">
+<div style="font-size: 12px; font-weight: 600">Precio estimado</div>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 30px">al instante</div>
+</div>
+</figure>
+</div>
+</section>
+
+<div style="overflow: hidden; background: #FF6A13; padding: 18px 0" aria-hidden="true">
+<div class="mq disp" style="font-size: 34px; color: #100E0B">
+<span>Piletas</span><span>/</span><span>Zanjas para cloaca</span><span>/</span><span>Colocación de caños</span><span>/</span><span>Pozos ciegos</span><span>/</span><span>Cimientos</span><span>/</span><span>Nivelación</span><span>/</span><span>Limpieza de terreno</span><span>/</span>
+<span>Piletas</span><span>/</span><span>Zanjas para cloaca</span><span>/</span><span>Colocación de caños</span><span>/</span><span>Pozos ciegos</span><span>/</span><span>Cimientos</span><span>/</span><span>Nivelación</span><span>/</span><span>Limpieza de terreno</span><span>/</span>
+</div>
+</div>
+
+<section id="servicios" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 5vw, 76px); line-height: 0.95">La máquina,<br>trabajando</h2>
+<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #CFC6B6">Cada servicio se puede cotizar abajo en segundos. Lo que a mano lleva semanas, con máquina se hace en horas.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 22px">
+<!-- 1 Pileta -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora cavando el pozo de una pileta">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M14 158 h100 v34 h-100 z" fill="#100E0B"></path><path d="M14 176 h100 v16 h-100 z" fill="#2E8FC4" opacity="0.8"></path>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Pozos para pileta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Excavación a medida, paredes y fondo parejos, listo para material, fibra o lona.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar pileta →</a>
+</div>
+</article>
+
+<!-- 2 Zanja cloaca -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora abriendo una zanja para cloaca">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M0 158 h70 v36 h-70 z" fill="#100E0B"></path><rect x="0" y="182" width="62" height="8" rx="4" fill="#C9C2B6"></rect>
+<path d="M0 182 l62 0" stroke="#FF6A13" stroke-width="1" stroke-dasharray="3 3"></path>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Zanjas para cloaca</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Con la pendiente que pide el caño, desde la casa hasta la conexión a la red.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar zanja →</a>
+</div>
+</article>
+
+<!-- 3 Caños -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora junto a una zanja con caños listos para colocar">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M20 158 h56 v30 h-56 z" fill="#100E0B"></path><rect x="20" y="178" width="56" height="9" rx="4.5" fill="#E8833A"></rect>
+<rect x="6" y="138" width="62" height="8" rx="4" fill="#E8833A"></rect><rect x="10" y="146" width="62" height="8" rx="4" fill="#E8833A"></rect><rect x="2" y="146" width="6" height="8" fill="#C9C2B6"></rect>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Colocación de caños</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Abrimos, se coloca el caño de cloaca, agua o pluvial, tapamos y compactamos.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar caños →</a>
+</div>
+</article>
+
+<!-- 4 Pozo ciego -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora excavando un pozo ciego profundo">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M36 158 h44 v42 h-44 z" fill="#100E0B"></path>
+<path d="M36 168 h44 M36 180 h44 M36 192 h44" stroke="#4A4337" stroke-width="2"></path>
+<path d="M90 158 q16 -18 32 0 z" fill="#8A6440"></path>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Pozos ciegos y cámaras</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Pozos absorbentes y cámaras sépticas donde todavía no llega la red cloacal.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar pozo →</a>
+</div>
+</article>
+
+<!-- 5 Cimientos -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora abriendo zanjas para cimientos junto a una obra">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M8 158 h12 v26 h-12 z M44 158 h12 v26 h-12 z M80 158 h12 v26 h-12 z" fill="#100E0B"></path>
+<path d="M8 120 h84 M14 120 v35 M50 120 v35 M86 120 v35" stroke="#C9C2B6" stroke-width="2" stroke-dasharray="4 3"></path>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 102 L285 118" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M280 108 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g class="arm"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Cimientos y bases</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Zanjas para cimientos corridos, vigas de fundación y bases para arrancar la obra.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar cimientos →</a>
+</div>
+</article>
+
+<!-- 6 Nivelación -->
+<article style="background: #1B1814; border: 1px solid #2E2921; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<svg viewBox="0 0 320 200" style="display: block; width: 100%; height: auto; background: #232A36" role="img" aria-label="Retroexcavadora empujando tierra con la pala para nivelar un terreno">
+<rect x="0" y="158" width="320" height="42" fill="#6B4A2E"></rect><rect x="0" y="155" width="320" height="4" fill="#5C7A3A"></rect>
+<path d="M290 158 q16 -26 30 -26 v26 z" fill="#8A6440"></path><path d="M300 134 l4 -6 M310 132 l2 -7" stroke="#8A6440" stroke-width="3" stroke-linecap="round"></path>
+<path d="M0 154 h120" stroke="#FF6A13" stroke-width="1" stroke-dasharray="3 3"></path>
+<rect x="130" y="92" width="130" height="38" rx="8" fill="#FF6A13"></rect><path d="M190 92 V48 h48 l8 44 z" fill="#FF6A13"></path><path d="M197 88 V55 h36 l6 33 z" fill="#9FD3F0" opacity="0.85"></path><path d="M250 108 L278 140" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M272 132 h22 l-4 26 h-24 z" fill="#E25A0C"></path><circle cx="230" cy="134" r="24" fill="#1A1713"></circle><circle cx="230" cy="134" r="10" fill="#8C8172"></circle><circle cx="152" cy="140" r="18" fill="#1A1713"></circle><circle cx="152" cy="140" r="7" fill="#8C8172"></circle>
+<g transform="rotate(48 135 100)"><path d="M135 100 L92 52" stroke="#FF6A13" stroke-width="11" stroke-linecap="round"></path><path d="M92 52 L60 160" stroke="#E25A0C" stroke-width="9" stroke-linecap="round"></path><path d="M60 154 l-18 6 l6 18 l20 -4 z" fill="#2A2520"></path></g>
+</svg>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase">Nivelación y limpieza</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Desmonte, relleno y terreno parejo. Sacamos raíces, escombro y malezas.</p>
+<a href="#cotizador" style="margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none">Cotizar nivelación →</a>
+</div>
+</article>
+
+
+</div>
+</section>
+
+<section id="cotizador" style="background: #F4EFE6; color: #100E0B">
+<div class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #A63F06">Cotizador de obras</p>
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 5.5vw, 84px); line-height: 0.92">Poné las medidas.<br>Te damos el precio ya.</h2>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="font-size: 14px; font-weight: 700; margin-bottom: 12px">1. Elegí la obra</legend>
+<div id="tipos" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px"></div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="font-size: 14px; font-weight: 700; margin-bottom: 12px">2. Medidas</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<label class="campo" data-f="largo">Largo (m)<input type="number" inputmode="decimal" min="0" step="0.1" id="largo"></label>
+<label class="campo" data-f="metros">Metros lineales<input type="number" inputmode="decimal" min="0" step="1" id="metros"></label>
+<label class="campo" data-f="ancho">Ancho (m)<input type="number" inputmode="decimal" min="0" step="0.1" id="ancho"></label>
+<label class="campo" data-f="diam">Diámetro (m)<input type="number" inputmode="decimal" min="0" step="0.1" id="diam"></label>
+<label class="campo" data-f="prof">Profundidad (m)<input type="number" inputmode="decimal" min="0" step="0.1" id="prof"></label>
+<label class="campo" data-f="sup">Superficie (m²)<input type="number" inputmode="decimal" min="0" step="1" id="sup"></label>
+</div>
+<p id="ayuda" style="margin: 10px 0 0; font-size: 13px; color: #5E5547"></p>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="font-size: 14px; font-weight: 700; margin-bottom: 12px">3. Extras</legend>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label class="check" id="wrapCano"><input type="checkbox" id="cano"><span>Incluir colocación de caño (<span id="pCanoTxt"></span> por metro)</span></label>
+<label class="check" id="wrapRetiro"><input type="checkbox" id="retiro"><span>Retirar la tierra en volquetes (<span id="volqTxt">0</span> × 5 m³)</span></label>
+</div>
+</fieldset>
+</div>
+<div id="resultado" aria-live="polite" style="flex: 1 1 400px; min-width: 0; position: sticky; top: 96px; background: #100E0B; color: #F4EFE6; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<p id="tipoLabel" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #FF8A3D"></p>
+<span id="cantTxt" style="font-size: 13px; color: #A89E8C"></span>
+</div>
+<div>
+<div style="font-size: 14px; color: #A89E8C">Precio estimado</div>
+<div id="total" class="disp" style="font-size: clamp(52px, 6vw, 84px); line-height: 0.95; color: #fff"></div>
+</div>
+<div id="lineas" style="display: flex; flex-direction: column; border-top: 1px solid #2E2921"></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #A89E8C">Estimación orientativa. Tipo de suelo, napa y acceso al terreno se confirman en la visita.</p>
+<a id="waCotiz" href="#" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #FF6A13; color: #100E0B; text-decoration: none; font-weight: 700; font-size: 18px; padding: 18px 24px; border-radius: 14px; min-height: 58px">Reservar con este presupuesto</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="proceso" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 class="disp" style="margin: 0 0 48px; font-size: clamp(44px, 5vw, 76px); line-height: 0.95">De la consulta<br>al pozo terminado</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<li style="padding: 28px 24px; border-top: 4px solid #FF6A13; background: #1B1814; border-radius: 0 0 18px 18px"><div class="disp" style="font-size: 64px; line-height: 1; color: #4A4337">01</div><h3 style="margin: 10px 0 8px; font-size: 20px">Cotizás online</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Ponés las medidas en el cotizador y ves el precio estimado al instante.</p></li>
+<li style="padding: 28px 24px; border-top: 4px solid #FF6A13; background: #1B1814; border-radius: 0 0 18px 18px"><div class="disp" style="font-size: 64px; line-height: 1; color: #4A4337">02</div><h3 style="margin: 10px 0 8px; font-size: 20px">Nos escribís</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Un toque y nos llega el detalle por WhatsApp, con fotos del terreno si querés.</p></li>
+<li style="padding: 28px 24px; border-top: 4px solid #FF6A13; background: #1B1814; border-radius: 0 0 18px 18px"><div class="disp" style="font-size: 64px; line-height: 1; color: #4A4337">03</div><h3 style="margin: 10px 0 8px; font-size: 20px">Visitamos y confirmamos</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Vemos el suelo y el acceso, y cerramos precio y fecha.</p></li>
+<li style="padding: 28px 24px; border-top: 4px solid #FF6A13; background: #1B1814; border-radius: 0 0 18px 18px"><div class="disp" style="font-size: 64px; line-height: 1; color: #4A4337">04</div><h3 style="margin: 10px 0 8px; font-size: 20px">Excavamos</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC6B6">Llegamos con la máquina el día acordado y dejamos todo listo para seguir.</p></li>
+</ol>
+</section>
+
+<section style="max-width: 900px; margin: 0 auto; padding: 0 24px 96px">
+<h2 class="disp" style="margin: 0 0 32px; font-size: clamp(44px, 5vw, 72px); line-height: 0.95">Preguntas frecuentes</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details style="background: #1B1814; border: 1px solid #2E2921; border-radius: 16px; padding: 0 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 600; font-size: 17px">¿El precio del cotizador es final?<span class="chev" style="font-size: 28px; color: #FF6A13; transition: transform .2s">+</span></summary><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #CFC6B6">Es una estimación con nuestros precios vigentes. El precio final se confirma en la visita, según el tipo de suelo, si hay napa o tosca y el acceso al terreno.</p></details>
+<details style="background: #1B1814; border: 1px solid #2E2921; border-radius: 16px; padding: 0 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 600; font-size: 17px">¿Cuánto tarda un pozo para pileta?<span class="chev" style="font-size: 28px; color: #FF6A13; transition: transform .2s">+</span></summary><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #CFC6B6">Una pileta familiar suele hacerse en uno o dos días de máquina. Depende del tamaño, del suelo y de si hay que cargar la tierra en volquetes.</p></details>
+<details style="background: #1B1814; border: 1px solid #2E2921; border-radius: 16px; padding: 0 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 600; font-size: 17px">¿Qué pasa con la tierra que sale?<span class="chev" style="font-size: 28px; color: #FF6A13; transition: transform .2s">+</span></summary><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #CFC6B6">Puede quedar en tu terreno para rellenar o nivelar, o la retiramos en volquetes. En el cotizador podés sumar el retiro.</p></details>
+<details style="background: #1B1814; border: 1px solid #2E2921; border-radius: 16px; padding: 0 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 600; font-size: 17px">¿La máquina entra a mi terreno?<span class="chev" style="font-size: 28px; color: #FF6A13; transition: transform .2s">+</span></summary><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #CFC6B6">Mandanos una foto del portón o del pasillo de acceso y te confirmamos si entra la máquina.</p></details>
+<details style="background: #1B1814; border: 1px solid #2E2921; border-radius: 16px; padding: 0 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-weight: 600; font-size: 17px">¿Qué zonas cubren?<span class="chev" style="font-size: 28px; color: #FF6A13; transition: transform .2s">+</span></summary><p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #CFC6B6">Consultanos por tu localidad. Para zonas más lejanas el traslado de la máquina puede tener un costo extra.</p></details>
+</div>
+</section>
+
+<section id="contacto" class="wrap" style="padding-bottom: 96px">
+<div style="background: #FF6A13; color: #100E0B; border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 class="disp" style="margin: 0; font-size: clamp(48px, 6vw, 92px); line-height: 0.9">Hablemos<br>de tu obra</h2>
+<p style="margin: 18px 0 28px; font-size: 18px; line-height: 1.5; max-width: 440px">Dejanos tus datos y te escribimos con fecha disponible.</p>
+<a id="telLink" href="#" style="color: #100E0B; font-size: 18px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px" hidden></a>
+</div>
+<form id="form" style="flex: 1 1 420px; min-width: 0; background: #100E0B; color: #F4EFE6; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<label class="cin">Nombre<input type="text" id="cNombre" autocomplete="name" required></label>
+<label class="cin">Localidad / barrio<input type="text" id="cZona" required></label>
+<label class="cin">¿Qué necesitás hacer?<textarea rows="4" id="cMsg" required></textarea></label>
+<button type="submit" style="display: flex; align-items: center; justify-content: center; background: #FF6A13; color: #100E0B; border: 0; font: 700 17px Inter, sans-serif; padding: 16px 24px; border-radius: 14px; min-height: 56px; cursor: pointer">Enviar por WhatsApp</button>
+</form>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #2E2921">
+<div class="wrap" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #A89E8C">
+<span>Daniel Servicios — Excavaciones y movimiento de suelos</span>
+<span>© <span id="anio"></span></span>
+</div>
+</footer>
+
+<a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 20; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #100E0B; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.4)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.7A9 9 0 1 1 21 12z"></path></svg>
+</a>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.CONFIG;
+  var P = C.precios;
+  var cfg = {
+    pileta: { label: 'Pozo para pileta', campos: 'LAP', unidad: 'm3', precio: P.pileta, def: { largo: 8, ancho: 4, prof: 1.6 }, ayuda: 'Medidas del pozo. Sumale unos 30 cm por lado a la medida de la pileta.' },
+    zanja: { label: 'Zanja para cloaca', campos: 'MAP', unidad: 'm3', precio: P.zanja, def: { metros: 20, ancho: 0.5, prof: 0.8 }, ayuda: 'Metros desde la casa hasta la conexión o el pozo.' },
+    canos: { label: 'Colocación de caños', campos: 'MAP', unidad: 'm3', precio: P.zanja, def: { metros: 30, ancho: 0.4, prof: 0.6 }, ayuda: 'Incluye la zanja, la colocación del caño y el tapado.' },
+    pozo: { label: 'Pozo ciego / cámara', campos: 'DP', unidad: 'm3', precio: P.pozoCiego, def: { diam: 1.5, prof: 6 }, ayuda: 'Diámetro y profundidad del pozo.' },
+    cimientos: { label: 'Cimientos / bases', campos: 'MAP', unidad: 'm3', precio: P.cimientos, def: { metros: 40, ancho: 0.4, prof: 0.8 }, ayuda: 'Sumá todos los metros de cimiento corrido del plano.' },
+    nivelacion: { label: 'Nivelación de terreno', campos: 'S', unidad: 'm2', precio: P.nivelacion, def: { sup: 300 }, ayuda: 'Superficie a nivelar.' },
+    limpieza: { label: 'Limpieza de terreno', campos: 'S', unidad: 'm2', precio: P.limpieza, def: { sup: 300 }, ayuda: 'Superficie a limpiar: malezas, raíces y escombro.' }
+  };
+  var visibles = { LAP: ['largo', 'ancho', 'prof'], MAP: ['metros', 'ancho', 'prof'], DP: ['diam', 'prof'], S: ['sup'] };
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) { var n = parseFloat(String($(id).value).replace(',', '.')); return isNaN(n) || n < 0 ? 0 : n; };
+  var fmt = function (n) { return n.toLocaleString('es-AR', { maximumFractionDigits: 1 }); };
+  var ars = function (n) { return '$ ' + Math.round(n).toLocaleString('es-AR'); };
+  var wa = function (t) { return 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(t); };
+  var tipo = 'pileta';
+
+  var cont = $('tipos');
+  Object.keys(cfg).forEach(function (id) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tipo'; b.textContent = cfg[id].label; b.dataset.id = id;
+    b.addEventListener('click', function () { elegir(id); });
+    cont.appendChild(b);
+  });
+
+  function elegir(id) {
+    tipo = id;
+    var c = cfg[id];
+    Object.keys(c.def).forEach(function (k) { $(k).value = c.def[k]; });
+    $('cano').checked = id === 'canos';
+    document.querySelectorAll('.tipo').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'); });
+    document.querySelectorAll('[data-f]').forEach(function (el) { el.hidden = visibles[c.campos].indexOf(el.dataset.f) < 0; });
+    $('ayuda').textContent = c.ayuda;
+    calcular();
+  }
+
+  function calcular() {
+    var c = cfg[tipo], f = c.campos, qty;
+    if (f === 'LAP') qty = num('largo') * num('ancho') * num('prof');
+    else if (f === 'MAP') qty = num('metros') * num('ancho') * num('prof');
+    else if (f === 'DP') { var r = num('diam') / 2; qty = Math.PI * r * r * num('prof'); }
+    else qty = num('sup');
+    var esVol = c.unidad === 'm3';
+    var volq = esVol && qty > 0 ? Math.ceil(qty * 1.25 / 5) : 0;
+    var tieneCano = tipo === 'zanja' || tipo === 'canos';
+    $('wrapCano').hidden = !tieneCano;
+    $('wrapRetiro').hidden = !esVol;
+    $('volqTxt').textContent = volq;
+    $('pCanoTxt').textContent = ars(P.canoPorMetro);
+    var lineas = [];
+    var base = qty * c.precio, total = base;
+    lineas.push([(esVol ? 'Excavación (' + fmt(qty) + ' m³)' : 'Trabajo (' + fmt(qty) + ' m²)'), base]);
+    if (tieneCano && $('cano').checked) { var cc = num('metros') * P.canoPorMetro; total += cc; lineas.push(['Colocación de caño (' + fmt(num('metros')) + ' m)', cc]); }
+    if (esVol && $('retiro').checked && volq > 0) { var vv = volq * P.volquete; total += vv; lineas.push(['Retiro de tierra (' + volq + ' volquetes)', vv]); }
+    total += P.traslado; lineas.push(['Traslado de la máquina', P.traslado]);
+    $('tipoLabel').textContent = c.label;
+    $('cantTxt').textContent = esVol ? fmt(qty) + ' m³ de excavación' : fmt(qty) + ' m²';
+    $('total').textContent = ars(total);
+    var box = $('lineas'); box.innerHTML = '';
+    lineas.forEach(function (l) {
+      var d = document.createElement('div'); d.className = 'linea';
+      var a = document.createElement('span'); a.textContent = l[0];
+      var b = document.createElement('span'); b.textContent = ars(l[1]);
+      d.appendChild(a); d.appendChild(b); box.appendChild(d);
+    });
+    var medidas = f === 'LAP' ? num('largo') + ' x ' + num('ancho') + ' x ' + num('prof') + ' m'
+      : f === 'MAP' ? num('metros') + ' m lineales, ' + num('ancho') + ' m de ancho, ' + num('prof') + ' m de prof.'
+      : f === 'DP' ? num('diam') + ' m de diámetro, ' + num('prof') + ' m de prof.'
+      : num('sup') + ' m²';
+    var detalle = lineas.map(function (l) { return '- ' + l[0] + ': ' + ars(l[1]); }).join('\n');
+    $('waCotiz').href = wa('Hola! Coticé en la web de Daniel Servicios:\n' + c.label + ' — ' + medidas + '\n' + detalle + '\nTOTAL ESTIMADO: ' + ars(total) + '\nQuiero coordinar una visita. Mi zona es: ');
+  }
+
+  ['largo', 'ancho', 'prof', 'metros', 'diam', 'sup'].forEach(function (k) { $(k).addEventListener('input', calcular); });
+  $('cano').addEventListener('change', calcular);
+  $('retiro').addEventListener('change', calcular);
+  elegir('pileta');
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.open(wa('Hola! Soy ' + $('cNombre').value + ', de ' + $('cZona').value + '. Necesito: ' + $('cMsg').value), '_blank', 'noopener');
+  });
+  $('waFloat').href = wa('Hola! Vi la web de Daniel Servicios y quiero consultar por un trabajo con máquina.');
+  if (C.telefono) { var t = $('telLink'); t.href = 'tel:' + C.telefono; t.textContent = 'Llamar: ' + C.telefono; t.hidden = false; }
+  if (C.zona) { var z = document.querySelector('[data-zona]'); z.textContent = 'Máquina disponible · ' + C.zona; }
+  $('anio').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
