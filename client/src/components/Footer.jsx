@@ -116,7 +116,7 @@ export default function Footer() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="tu@email.com"
+                placeholder="you@email.com"
                 className="field"
               />
               <button type="submit" className="btn-ember shrink-0">

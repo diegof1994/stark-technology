@@ -184,7 +184,7 @@ export default function Home() {
               <span className="h-2 w-2 rounded-full bg-[var(--color-amber-400)] shadow-[0_0_12px_var(--color-amber-400)]" />
               Holiday tech drop 2026
             </span>
-            <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.2rem]">
+            <h1 className="mt-5 font-display !text-white text-[2.6rem] font-bold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.2rem]">
               Gadgets that upgrade <span className="text-shine">your every day.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/70">
