@@ -51,7 +51,7 @@ export default function Brand({ compact = false, asLink = true, inverted = false
   }
 
   return (
-    <Link to="/" className={`group ${className}`} aria-label="Stack Technology - Inicio">
+    <Link to="/" className={`group ${className}`} aria-label="Stack Technology - Home">
       {content}
     </Link>
   );

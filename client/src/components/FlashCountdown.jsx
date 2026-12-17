@@ -18,7 +18,7 @@ import { countdownParts } from '../utils/flash.js';
 export default function FlashCountdown({
   deadline,
   className = '',
-  label = 'Termina en',
+  label = 'Ends in',
   compact = false,
 }) {
   const [remaining, setRemaining] = useState(() => deadline - Date.now());
@@ -41,7 +41,7 @@ export default function FlashCountdown({
       >
         <IconClock className="h-3.5 w-3.5 shrink-0 text-danger" />
         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-danger">
-          Oferta finalizada
+          Deal ended
         </span>
       </div>
     );

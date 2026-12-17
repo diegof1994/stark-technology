@@ -36,7 +36,7 @@ export default function FlashUrgency({ product, className = '', showStock = true
             |
           </span>
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-danger">
-            ¡Quedan {product.stock}!
+            Only {product.stock} left
           </span>
         </>
       )}

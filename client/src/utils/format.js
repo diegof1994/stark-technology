@@ -1,13 +1,13 @@
 /** Utilidades de formato para toda la aplicacion. */
 
-/** Formatea un numero como moneda argentina (ARS). */
+/** Formatea un numero como dolares (USD). */
 export const formatPrice = (value) => {
   const amount = Number(value) || 0;
-  // Montos grandes y enteros sin ",00"; montos chicos con centavos llevan 2 decimales.
-  const decimals = amount >= 1000 || Number.isInteger(Math.round(amount * 100) / 100) ? 0 : 2;
-  return new Intl.NumberFormat('es-AR', {
+  // Montos enteros sin ".00"; con centavos llevan 2 decimales.
+  const decimals = Number.isInteger(Math.round(amount * 100) / 100) ? 0 : 2;
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'ARS',
+    currency: 'USD',
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(amount);
@@ -15,7 +15,7 @@ export const formatPrice = (value) => {
 
 /** Formatea un numero simple con separador de miles. */
 export const formatNumber = (value) =>
-  new Intl.NumberFormat('es-AR').format(Number(value) || 0);
+  new Intl.NumberFormat('en-US').format(Number(value) || 0);
 
 /** Normaliza texto para busquedas: sin acentos ni mayusculas. */
 export const normalize = (value = '') =>
@@ -54,9 +54,9 @@ export const initials = (name = '') =>
 export const formatDate = (iso) => {
   if (!iso) return '-';
   try {
-    return new Intl.DateTimeFormat('es-AR', {
-      day: '2-digit',
+    return new Intl.DateTimeFormat('en-US', {
       month: '2-digit',
+      day: '2-digit',
       year: 'numeric',
     }).format(new Date(iso));
   } catch {

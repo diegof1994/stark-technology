@@ -76,10 +76,10 @@ const request = async (path, options = {}) => {
   } catch (error) {
     if (error instanceof ApiError) throw error;
     if (error.name === 'AbortError') {
-      throw new ApiError('La peticion tardo demasiado. Revisa tu conexion.', 408, {});
+      throw new ApiError('The request took too long. Check your connection.', 408, {});
     }
     throw new ApiError(
-      'No se pudo conectar con el servidor. Verifica que el backend este corriendo.',
+      'Could not reach the server. Please try again in a moment.',
       0,
       {},
     );

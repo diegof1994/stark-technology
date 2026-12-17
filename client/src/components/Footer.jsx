@@ -17,22 +17,22 @@ export default function Footer() {
 
   const columns = [
     {
-      title: 'Categorias',
+      title: 'Categories',
       links: [
-        { label: 'Herramientas', to: '/catalogo?category=herramientas' },
-        { label: 'Seguridad', to: '/catalogo?category=camaras-seguridad' },
-        { label: 'Smart Home', to: '/catalogo?category=smart-home' },
-        { label: 'Computacion', to: '/catalogo?category=componentes-pc' },
-        { label: 'Gaming', to: '/catalogo?category=perifericos-gaming' },
+        { label: 'Car Tech', to: '/shop?category=car' },
+        { label: 'Audio', to: '/shop?category=audio' },
+        { label: 'Wearables', to: '/shop?category=wearables' },
+        { label: 'Projectors', to: '/shop?category=projectors' },
+        { label: 'Creators', to: '/shop?category=creators' },
       ],
     },
     {
-      title: 'Ayuda',
+      title: 'Help',
       links: [
-        { label: 'Todos los productos', to: '/catalogo' },
-        { label: 'Ofertas', to: '/catalogo?flash=true' },
-        { label: 'Envios y entregas', to: '/catalogo' },
-        { label: 'Medios de pago', to: '/catalogo' },
+        { label: 'All products', to: '/shop' },
+        { label: 'Deals', to: '/shop?flash=true' },
+        { label: 'Shipping', to: '/shop' },
+        { label: 'Payments', to: '/shop' },
       ],
     },
   ];
@@ -40,10 +40,10 @@ export default function Footer() {
   const submitNewsletter = (event) => {
     event.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      toast.error('Ingresa un email valido para suscribirte');
+      toast.error('Enter a valid email to subscribe');
       return;
     }
-    toast.success('Listo, te vamos a escribir con las novedades');
+    toast.success("Thanks! Our newsletter launches soon.");
     setEmail('');
   };
 
@@ -61,8 +61,7 @@ export default function Footer() {
           <div>
             <Brand />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-              Negocio familiar. Traemos herramientas y tecnologia para la casa y el
-              trabajo, con atencion personalizada y envios a todo el pais.
+              Smart gadgets for your car, your desk and your day. Picked one by one and shipped from US warehouses.
             </p>
             <div className="mt-6 flex gap-2">
               {socials.map(({ Icon, label }) => (
@@ -103,10 +102,10 @@ export default function Footer() {
         <div className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h4 className="font-display text-base font-semibold tracking-tight text-strong">
-              Recibi nuestras novedades
+              Get new drops first
             </h4>
             <p className="mt-1.5 max-w-md text-sm text-muted">
-              Te avisamos cuando llegan productos nuevos u ofertas. Sin spam.
+              We email you when new gadgets or deals land. No spam.
             </p>
             <form onSubmit={submitNewsletter} className="mt-4 flex max-w-md gap-2">
               <label className="sr-only" htmlFor="newsletter-email">
@@ -121,16 +120,16 @@ export default function Footer() {
                 className="field"
               />
               <button type="submit" className="btn-ember shrink-0">
-                Suscribirme
+                Subscribe
                 <IconArrowRight className="h-4 w-4" />
               </button>
             </form>
           </div>
 
           <div className="lg:text-right">
-            <h4 className="text-sm font-semibold text-strong">Medios de pago</h4>
+            <h4 className="text-sm font-semibold text-strong">Payments</h4>
             <div className="mt-4 flex flex-wrap items-center gap-2 lg:justify-end">
-              {['Mercado Pago', 'Visa', 'Mastercard', 'Amex', 'Transferencia'].map(
+              {['PayPal', 'Visa', 'Mastercard', 'Amex', 'Apple Pay'].map(
                 (method) => (
                   <span
                     key={method}
@@ -147,13 +146,12 @@ export default function Footer() {
         {/* --- Barra inferior --- */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 sm:flex-row">
           <p className="text-xs text-faint">
-            &copy; {new Date().getFullYear()} Stack Technology. Todos los derechos
-            reservados.
+            &copy; {new Date().getFullYear()} Stack Technology. All rights reserved.
           </p>
           <p className="flex items-center gap-4 text-xs text-faint">
-            <span>Hecho en Argentina</span>
+            <span>Shipping across the US</span>
             <Link to="/admin" className="hover:text-accent hover:underline">
-              Acceso administrador
+              Admin
             </Link>
           </p>
         </div>

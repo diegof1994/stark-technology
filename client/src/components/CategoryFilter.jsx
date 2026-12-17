@@ -15,7 +15,7 @@ export default function CategoryFilter({
   const total = categories.reduce((acc, category) => acc + (category.count ?? 0), 0);
 
   const options = [
-    { id: 'all', label: 'Todas las categorias', count: total },
+    { id: 'all', label: 'All categories', count: total },
     ...categories.map((category) => ({
       id: category.id,
       label: category.label,
@@ -26,7 +26,7 @@ export default function CategoryFilter({
   return (
     <div className={className}>
       <div className="mb-3 flex items-baseline justify-between">
-        <h3 className="text-sm font-semibold text-strong">Categorias</h3>
+        <h3 className="text-sm font-semibold text-strong">Categories</h3>
       </div>
 
       <ul className="space-y-0.5">

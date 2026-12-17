@@ -48,24 +48,24 @@ export default function SimulatedCheckout() {
   /* --- Resultado aprobado --- */
   if (status === 'approved') {
     return (
-      <Shell title="Pago aprobado" accent="text-success">
+      <Shell title="Payment approved" accent="text-success">
         <div className="mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-success/40 bg-success/10">
           <IconCheck className="h-8 w-8 text-success" />
         </div>
         <h1 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight tracking-[-0.02em] text-strong">
-          Gracias por tu compra
+          Thanks for your order
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Tu pedido fue confirmado. Recibimos el pedido{' '}
-          <span className="text-accent">{orderCode || preferenceId}</span> por{' '}
+          Your order is confirmed. We received order{' '}
+          <span className="text-accent">{orderCode || preferenceId}</span> for{' '}
           <span className="text-accent tabular">{formatPrice(total)}</span>.
-          Nuestro equipo te contactara para coordinar la entrega.
+          We'll email you the tracking number as soon as it ships.
         </p>
 
         {order?.items?.length > 0 && (
           <div className="mt-6 rounded-lg border border-line bg-surface-2/60 p-4">
             <p className="mb-3  text-[10px]   text-faint">
-              Detalle del pedido
+              Order details
             </p>
             <ul className="space-y-2">
               {order.items.map((item) => (
@@ -93,8 +93,8 @@ export default function SimulatedCheckout() {
           </div>
         )}
 
-        <Link to="/catalogo" className="btn-ember mt-7">
-          Volver al catalogo
+        <Link to="/shop" className="btn-ember mt-7">
+          Back to shop
           <IconArrowRight className="h-4 w-4" />
         </Link>
       </Shell>
@@ -104,23 +104,22 @@ export default function SimulatedCheckout() {
   /* --- Resultado rechazado --- */
   if (status === 'rejected') {
     return (
-      <Shell title="Pago rechazado" accent="text-danger">
+      <Shell title="Payment declined" accent="text-danger">
         <div className="mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-danger/40 bg-danger/10">
           <span className="font-display text-2xl font-bold text-danger">!</span>
         </div>
         <h1 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight tracking-[-0.02em] text-strong">
-          No pudimos procesar el pago
+          We couldn't process the payment
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          El pago fue rechazado por el proveedor. Puedes intentarlo nuevamente con otro
-          medio de pago.
+          The payment was declined. You can try again with another payment method.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <button type="button" onClick={() => setStatus('review')} className="btn-ember">
-            Reintentar
+            Try again
           </button>
-          <Link to="/catalogo" className="btn-ghost">
-            Volver al catalogo
+          <Link to="/shop" className="btn-ghost">
+            Back to shop
           </Link>
         </div>
       </Shell>
@@ -129,12 +128,12 @@ export default function SimulatedCheckout() {
 
   /* --- Revision / pago --- */
   return (
-    <Shell title="Checkout simulado" accent="text-accent">
+    <Shell title="Test checkout" accent="text-accent">
       <div className="mb-5 flex items-center gap-2.5 rounded-lg border border-warning/30 bg-warning/8 px-4 py-3">
         <IconLock className="h-4 w-4 shrink-0 text-warning" />
         <p className="text-[11px] leading-relaxed text-warning/85">
-          <strong className="font-semibold">Modo sandbox.</strong> Esta pantalla simula
-          el checkout de Mercado Pago para probar el flujo sin generar cargos reales.
+          <strong className="font-semibold">Test mode.</strong> This screen simulates the
+          payment step so you can try the full flow without real charges.
         </p>
       </div>
 
@@ -150,7 +149,7 @@ export default function SimulatedCheckout() {
         {[
           { id: 'visa', label: 'Visa **** 4242', color: 'text-info' },
           { id: 'mc', label: 'Mastercard **** 5555', color: 'text-danger' },
-          { id: 'mp', label: 'Dinero en cuenta Mercado Pago', color: 'text-success' },
+          { id: 'mp', label: 'PayPal balance', color: 'text-success' },
         ].map((method, index) => (
           <label
             key={method.id}
@@ -174,7 +173,7 @@ export default function SimulatedCheckout() {
       {/* --- Total --- */}
       <div className="mt-6 flex items-baseline justify-between border-t border-line pt-4">
         <span className="font-display text-xs font-bold   text-muted">
-          Total a pagar
+          Total
         </span>
         <span className="font-display text-2xl font-bold text-strong tabular">
           {formatPrice(total)}
@@ -191,12 +190,12 @@ export default function SimulatedCheckout() {
           {status === 'processing' ? (
             <>
               <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-on-accent/30 border-t-on-accent" />
-              Procesando...
+              Processing...
             </>
           ) : (
             <>
               <IconShield className="h-4 w-4" />
-              Pagar {formatPrice(total)}
+              Pay {formatPrice(total)}
             </>
           )}
         </button>
@@ -206,7 +205,7 @@ export default function SimulatedCheckout() {
           className="btn-ghost w-full sm:w-auto"
           disabled={status === 'processing'}
         >
-          Simular fallo
+          Simulate decline
         </button>
       </div>
     </Shell>

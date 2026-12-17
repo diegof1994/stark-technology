@@ -57,13 +57,13 @@ export default function CartDrawer({ onCheckout }) {
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             className="fixed right-0 top-0 z-[100] flex h-full w-full max-w-md flex-col border-l border-line bg-surface-1/95 shadow-panel backdrop-blur-xl"
             role="dialog"
-            aria-label="Carrito de compras"
+            aria-label="Shopping cart"
           >
             {/* --- Cabecera --- */}
             <header className="flex items-center justify-between border-b border-line px-5 py-4">
               <div>
                 <h2 className="font-display text-base font-bold tracking-tight text-strong">
-                  Carrito
+                  Cart
                 </h2>
                 <p className="mt-0.5  text-[10px]   text-faint">
                   {count} {count === 1 ? 'item' : 'items'} en el carrito
@@ -72,7 +72,7 @@ export default function CartDrawer({ onCheckout }) {
               <button
                 type="button"
                 onClick={closeCart}
-                aria-label="Cerrar carrito"
+                aria-label="Close cart"
                 className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface-2 text-muted transition-colors hover:border-danger/50 hover:text-danger"
               >
                 <IconClose className="h-4 w-4" />
@@ -86,7 +86,7 @@ export default function CartDrawer({ onCheckout }) {
                   <IconTruck className="h-3.5 w-3.5 shrink-0 text-accent" />
                   {freeShipping ? (
                     <span className="font-medium text-success">
-                      Tenes envio gratis en esta compra
+                      You unlocked free shipping
                     </span>
                   ) : (
                     <span className="text-muted">
@@ -117,13 +117,13 @@ export default function CartDrawer({ onCheckout }) {
                     <IconTruck className="h-7 w-7 text-faint" />
                   </span>
                   <p className="mt-5 font-display text-sm font-semibold tracking-tight text-strong">
-                    Tu carrito esta vacio
+                    Your cart is empty
                   </p>
                   <p className="mt-1.5 max-w-[16rem] text-xs text-muted">
-                    Descubre nuestro catalogo de camaras, redes, drones y mas.
+                    Browse car tech, earbuds, projectors and more.
                   </p>
-                  <Link to="/catalogo" onClick={closeCart} className="btn-ember mt-6">
-                    Ver catalogo
+                  <Link to="/shop" onClick={closeCart} className="btn-ember mt-6">
+                    Shop now
                     <IconArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -141,7 +141,7 @@ export default function CartDrawer({ onCheckout }) {
                         className="flex gap-3 rounded-xl border border-line bg-surface-1 p-3"
                       >
                         <Link
-                          to={`/producto/${item.id}`}
+                          to={`/product/${item.id}`}
                           onClick={closeCart}
                           className="shrink-0 overflow-hidden rounded-lg"
                         >
@@ -155,7 +155,7 @@ export default function CartDrawer({ onCheckout }) {
 
                         <div className="min-w-0 flex-1">
                           <Link
-                            to={`/producto/${item.id}`}
+                            to={`/product/${item.id}`}
                             onClick={closeCart}
                             className="line-clamp-2 font-display text-[13px] font-medium leading-snug text-strong transition-colors hover:text-accent"
                           >
@@ -187,7 +187,7 @@ export default function CartDrawer({ onCheckout }) {
                                 type="button"
                                 onClick={() => decrement(item)}
                                 disabled={item.quantity <= 1}
-                                aria-label="Disminuir cantidad"
+                                aria-label="Decrease quantity"
                                 className="grid h-7 w-7 place-items-center rounded-l-full text-muted transition-colors hover:text-accent disabled:opacity-30"
                               >
                                 <IconMinus className="h-3 w-3" />
@@ -199,7 +199,7 @@ export default function CartDrawer({ onCheckout }) {
                                 type="button"
                                 onClick={() => increment(item)}
                                 disabled={item.stock > 0 && item.quantity >= item.stock}
-                                aria-label="Aumentar cantidad"
+                                aria-label="Increase quantity"
                                 className="grid h-7 w-7 place-items-center rounded-r-full text-muted transition-colors hover:text-accent disabled:opacity-30"
                               >
                                 <IconPlus className="h-3 w-3" />
@@ -237,7 +237,7 @@ export default function CartDrawer({ onCheckout }) {
                     <dd className="text-body tabular">{formatPrice(subtotal)}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-muted">Envio</dt>
+                    <dt className="text-muted">Shipping</dt>
                     <dd
                       className={` tabular ${
                         freeShipping ? 'text-success' : 'text-body'
@@ -264,7 +264,7 @@ export default function CartDrawer({ onCheckout }) {
                   }}
                   className="btn-ember mt-4 w-full !py-3.5"
                 >
-                  Finalizar compra
+                  Checkout
                   <IconArrowRight className="h-4 w-4" />
                 </button>
 
@@ -273,7 +273,7 @@ export default function CartDrawer({ onCheckout }) {
                   onClick={clearCart}
                   className="mt-2 w-full rounded-lg py-2  text-[10px]   text-faint transition-colors hover:text-danger"
                 >
-                  Vaciar carrito
+                  Empty cart
                 </button>
               </footer>
             )}

@@ -7,13 +7,12 @@ import { IconCart, IconClose, IconMenu, IconSearch, IconTruck } from './Icons.js
 
 /** Rubros que se muestran en la barra de categorias. */
 export const NAV_CATEGORIES = [
-  { id: 'herramientas', label: 'Herramientas' },
-  { id: 'camaras-seguridad', label: 'Seguridad' },
-  { id: 'smart-home', label: 'Smart Home' },
-  { id: 'redes-conectividad', label: 'Redes' },
-  { id: 'componentes-pc', label: 'Computacion' },
-  { id: 'perifericos-gaming', label: 'Gaming' },
-  { id: 'energia-ups', label: 'Energia' },
+  { id: 'car', label: 'Car Tech' },
+  { id: 'audio', label: 'Audio' },
+  { id: 'wearables', label: 'Wearables' },
+  { id: 'projectors', label: 'Projectors' },
+  { id: 'creators', label: 'Creators' },
+  { id: 'power', label: 'Power' },
 ];
 
 /**
@@ -38,13 +37,13 @@ export default function Navbar() {
   const submit = (event) => {
     event.preventDefault();
     const value = term.trim();
-    navigate(value ? `/catalogo?q=${encodeURIComponent(value)}` : '/catalogo');
+    navigate(value ? `/shop?q=${encodeURIComponent(value)}` : '/shop');
   };
 
-  const activeCategory = location.pathname === '/catalogo' ? params.get('category') : null;
+  const activeCategory = location.pathname === '/shop' ? params.get('category') : null;
   const linkClass = (active) =>
     `whitespace-nowrap py-3 text-sm transition-colors ${
-      active ? 'font-semibold text-accent' : 'text-body hover:text-accent'
+      active ? 'font-semibold text-[var(--color-amber-400)]' : 'text-white/75 hover:text-white'
     }`;
 
   const searchForm = (
@@ -53,13 +52,13 @@ export default function Navbar() {
         type="search"
         value={term}
         onChange={(event) => setTerm(event.target.value)}
-        placeholder="Buscar productos, marcas y mas..."
-        aria-label="Buscar en la tienda"
+        placeholder="Search gadgets, brands and more..."
+        aria-label="Search the store"
         className="h-11 w-full rounded-full border border-line-strong bg-surface-1 pl-5 pr-12 text-sm text-strong outline-none transition placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
       <button
         type="submit"
-        aria-label="Buscar"
+        aria-label="Search"
         className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full bg-accent text-on-accent transition hover:bg-accent-strong"
       >
         <IconSearch className="h-4 w-4" />
@@ -70,11 +69,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-surface-1">
       {/* --- Aviso superior --- */}
-      <div className="bg-[var(--color-navy-900)] text-white">
+      <div className="bg-[linear-gradient(90deg,#5b3cff,#22a6ff)] text-white">
         <p className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-xs font-medium">
           <IconTruck className="h-3.5 w-3.5 shrink-0" />
-          Envio gratis desde $150.000
-          <span className="hidden sm:inline">y hasta 6 cuotas sin interes</span>
+          Free US shipping over $49
+          <span className="hidden sm:inline">and 30-day returns</span>
         </p>
       </div>
 
@@ -97,7 +96,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={openCart}
-          aria-label={`Abrir carrito (${count} productos)`}
+          aria-label={`Open cart (${count} items)`}
           className="relative ml-auto flex items-center gap-2 rounded-full px-3 py-2 text-strong transition hover:bg-surface-2 md:ml-0"
         >
           <span className="relative">
@@ -108,7 +107,7 @@ export default function Navbar() {
               </span>
             )}
           </span>
-          <span className="hidden text-sm font-medium lg:inline">Mi carrito</span>
+          <span className="hidden text-sm font-medium lg:inline">My cart</span>
         </button>
       </div>
 
@@ -116,46 +115,46 @@ export default function Navbar() {
       <div className="px-4 pb-3 md:hidden">{searchForm}</div>
 
       {/* --- Barra de categorias (desktop) --- */}
-      <nav className="hidden border-t border-line lg:block" aria-label="Categorias">
+      <nav className="hidden bg-[var(--color-navy-900)] lg:block" aria-label="Categories">
         <div className="mx-auto flex max-w-7xl items-center gap-7 px-8">
-          <NavLink to="/catalogo" end className={() => linkClass(location.pathname === '/catalogo' && !activeCategory && !params.get('flash'))}>
-            Todos los productos
+          <NavLink to="/shop" end className={() => linkClass(location.pathname === '/shop' && !activeCategory && !params.get('flash'))}>
+            All products
           </NavLink>
           {NAV_CATEGORIES.map((category) => (
             <Link
               key={category.id}
-              to={`/catalogo?category=${category.id}`}
+              to={`/shop?category=${category.id}`}
               className={linkClass(activeCategory === category.id)}
             >
               {category.label}
             </Link>
           ))}
           <Link
-            to="/catalogo?flash=true"
-            className={`ml-auto ${linkClass(params.get('flash') === 'true')} font-semibold text-accent`}
+            to="/shop?flash=true"
+            className={`ml-auto ${linkClass(params.get('flash') === 'true')} font-semibold !text-[var(--color-amber-400)]`}
           >
-            Ofertas
+            Deals
           </Link>
         </div>
       </nav>
 
       {/* --- Menu movil --- */}
       {mobileOpen && (
-        <nav className="border-t border-line bg-surface-1 px-4 pb-4 lg:hidden" aria-label="Categorias">
-          <Link to="/catalogo" className="block border-b border-line py-3 text-base text-strong">
-            Todos los productos
+        <nav className="border-t border-line bg-surface-1 px-4 pb-4 lg:hidden" aria-label="Categories">
+          <Link to="/shop" className="block border-b border-line py-3 text-base text-strong">
+            All products
           </Link>
           {NAV_CATEGORIES.map((category) => (
             <Link
               key={category.id}
-              to={`/catalogo?category=${category.id}`}
+              to={`/shop?category=${category.id}`}
               className="block border-b border-line py-3 text-base text-strong"
             >
               {category.label}
             </Link>
           ))}
-          <Link to="/catalogo?flash=true" className="block py-3 text-base font-semibold text-accent">
-            Ofertas
+          <Link to="/shop?flash=true" className="block py-3 text-base font-semibold text-accent">
+            Deals
           </Link>
         </nav>
       )}

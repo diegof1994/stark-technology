@@ -346,18 +346,52 @@ export const IconWrench = (props) => (
 );
 
 /** Mapa de categoria -> icono, usado en la navegacion y filtros. */
+export const IconCar = (props) => (
+  <Icon {...props}>
+    <path d="M5 16V11l2-5h10l2 5v5" />
+    <path d="M3 16h18v2H3z" />
+    <circle cx="7.5" cy="13.5" r="1" />
+    <circle cx="16.5" cy="13.5" r="1" />
+  </Icon>
+);
+
+export const IconHeadphones = (props) => (
+  <Icon {...props}>
+    <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+    <rect x="3" y="14" width="5" height="7" rx="2" />
+    <rect x="16" y="14" width="5" height="7" rx="2" />
+  </Icon>
+);
+
+export const IconWatch = (props) => (
+  <Icon {...props}>
+    <rect x="6" y="6" width="12" height="12" rx="3" />
+    <path d="M9 6V3h6v3M9 18v3h6v-3M12 10v2.5l1.5 1" />
+  </Icon>
+);
+
+export const IconProjector = (props) => (
+  <Icon {...props}>
+    <rect x="2" y="8" width="20" height="10" rx="3" />
+    <circle cx="8" cy="13" r="2.5" />
+    <path d="M14 11h4M14 14h4M6 18v2M18 18v2" />
+  </Icon>
+);
+
+export const IconMic = (props) => (
+  <Icon {...props}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </Icon>
+);
+
 export const CATEGORY_ICONS = {
-  herramientas: IconWrench,
-  'camaras-seguridad': IconCctv,
-  'control-acceso': IconFingerprint,
-  'redes-conectividad': IconRouter,
-  'smart-home': IconHome,
-  'almacenamiento-nas': IconDatabase,
-  'componentes-pc': IconCpu,
-  'perifericos-gaming': IconGamepad,
-  'energia-ups': IconBattery,
-  'drones-monitoreo': IconDrone,
-  'monitores-industriales': IconMonitor,
+  car: IconCar,
+  audio: IconHeadphones,
+  wearables: IconWatch,
+  projectors: IconProjector,
+  creators: IconMic,
+  power: IconBattery,
 };
 
 export default Icon;

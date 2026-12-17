@@ -24,7 +24,7 @@ export default function SearchBar({
   categories = [],
   onFocus,
   autoFocus = false,
-  placeholder = 'Buscar taladros, camaras, auriculares...',
+  placeholder = 'Search mounts, earbuds, projectors...',
 }) {
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(-1);
@@ -152,7 +152,7 @@ export default function SearchBar({
             }}
             onKeyDown={onKeyDown}
             placeholder={placeholder}
-            aria-label="Buscar productos"
+            aria-label="Search products"
             className="w-full bg-transparent py-3.5 text-sm text-strong placeholder:text-faint focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {value && (
@@ -163,7 +163,7 @@ export default function SearchBar({
                 setOpen(false);
                 inputRef.current?.focus();
               }}
-              aria-label="Limpiar busqueda"
+              aria-label="Clear search"
               className="shrink-0 text-faint transition-colors hover:text-strong"
             >
               <IconClose className="h-4 w-4" />
@@ -176,7 +176,7 @@ export default function SearchBar({
       {open && suggestions.length > 0 && (
         <div className="absolute left-0 right-0 top-full z-40 mt-2 animate-fade-up overflow-hidden rounded-xl border border-line bg-surface-1/95 shadow-lift backdrop-blur-xl">
           <p className="border-b border-line px-4 py-2  text-[10px]   text-faint">
-            Sugerencias
+            Suggestions
           </p>
           <ul className="max-h-80 overflow-y-auto py-1">
             {suggestions.map((suggestion, index) => (

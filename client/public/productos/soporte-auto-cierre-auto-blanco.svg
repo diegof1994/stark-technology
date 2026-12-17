@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1b2340"/><stop offset="1" stop-color="#0b1020"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0de"/></linearGradient>
+<linearGradient id="bodyV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0de"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c78ff"/><stop offset="1" stop-color="#0f2bb8"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<ellipse cx="400" cy="660" rx="230" ry="30" fill="#000" opacity=".22" filter="url(#soft)"/>
+<rect x="370" y="520" width="60" height="140" rx="16" fill="url(#bodyV)"/>
+<rect x="230" y="200" width="340" height="340" rx="70" fill="url(#body)"/>
+<rect x="250" y="220" width="300" height="300" rx="58" fill="none" stroke="#eef1f7" stroke-width="4" opacity=".7"/>
+<circle cx="400" cy="370" r="72" fill="none" stroke="#ff5a1f" stroke-width="8"/>
+<circle cx="400" cy="370" r="44" fill="none" stroke="#ff5a1f" stroke-width="5" opacity=".5"/>
+<path d="M230 330h-40a22 22 0 0 0-22 22v40a22 22 0 0 0 22 22h40z" fill="url(#body)"/>
+<path d="M570 330h40a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-40z" fill="url(#body)"/>
+<rect x="232" y="210" width="336" height="90" rx="60" fill="url(#glass)"/>
+</svg>

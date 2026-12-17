@@ -182,7 +182,7 @@ export function CartProvider({ children }) {
       (acc, item) => acc + item.price * item.quantity,
       0,
     );
-    const shipping = subtotal > 0 && subtotal < 150000 ? 9900 : 0;
+    const shipping = subtotal > 0 && subtotal < 49 ? 4.99 : 0;
     const total = subtotal + shipping;
 
     return {
@@ -212,7 +212,7 @@ export function CartProvider({ children }) {
 export function useCart() {
   const context = useContext(CartContext);
   if (!context) {
-    throw new Error('useCart debe usarse dentro de <CartProvider>');
+    throw new Error('useCart must be used inside <CartProvider>');
   }
   return context;
 }

@@ -67,11 +67,10 @@ export default function Catalog() {
   };
 
   const sortOptions = [
-    { value: 'featured', label: 'Destacados' },
-    { value: 'price-asc', label: 'Precio asc' },
-    { value: 'price-desc', label: 'Precio desc' },
-    { value: 'rating', label: 'Mejor valorados' },
-    { value: 'name', label: 'Nombre A-Z' },
+    { value: 'featured', label: 'Featured' },
+    { value: 'price-asc', label: 'Price: low to high' },
+    { value: 'price-desc', label: 'Price: high to low' },
+    { value: 'name', label: 'Name A-Z' },
   ];
 
   const activeCategory = categories.find((c) => c.id === category);
@@ -87,8 +86,8 @@ export default function Catalog() {
         clear: { category: undefined },
       });
     }
-    if (flash) pills.push({ key: 'flash', label: 'Ofertas flash', clear: { flash: false } });
-    if (featured) pills.push({ key: 'featured', label: 'Destacados', clear: { featured: false } });
+    if (flash) pills.push({ key: 'flash', label: 'Deals', clear: { flash: false } });
+    if (featured) pills.push({ key: 'featured', label: 'Featured', clear: { featured: false } });
     if (maxPrice) {
       pills.push({
         key: 'maxPrice',
@@ -100,7 +99,7 @@ export default function Catalog() {
   }, [query, category, flash, featured, maxPrice, activeCategory]);
 
   const resultLabel = useMemo(() => {
-    if (loading) return 'Cargando...';
+    if (loading) return 'Loading...';
     return `${products.length} ${products.length === 1 ? 'producto' : 'productos'}`;
   }, [products.length, loading]);
 
@@ -109,15 +108,15 @@ export default function Catalog() {
       {/* --- Cabecera --- */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Catalogo</p>
+          <p className="eyebrow">Shop</p>
           <h1 className="mt-2 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-bold leading-[1.05] tracking-[-0.025em] text-strong">
             {category === 'all'
-              ? 'Todos los productos'
-              : activeCategory?.label ?? 'Productos'}
+              ? 'All products'
+              : activeCategory?.label ?? 'Products'}
           </h1>
           <p className="mt-2  text-[11px]   text-faint">
             {resultLabel}
-            {offline && ' · modo offline (cache local)'}
+            {offline && ' · offline mode (cached)'}
           </p>
         </div>
 
@@ -127,7 +126,7 @@ export default function Catalog() {
           className="btn-ghost lg:hidden"
         >
           <IconFilter className="h-4 w-4" />
-          Filtros
+          Filters
         </button>
       </header>
 
@@ -158,7 +157,7 @@ export default function Catalog() {
 
             {/* --- Ordenamiento (segmentado) --- */}
             <div className="surface rounded-xl p-4">
-              <h3 className="tech-label">Ordenar por</h3>
+              <h3 className="tech-label">Sort by</h3>
               <div className="mt-3 grid grid-cols-2 gap-1.5">
                 {sortOptions.map((option) => (
                   <button
@@ -179,7 +178,7 @@ export default function Catalog() {
 
             {/* --- Precio maximo --- */}
             <div className="surface rounded-xl p-4">
-              <h3 className="tech-label">Precio maximo</h3>
+              <h3 className="tech-label">Max price</h3>
               <input
                 type="number"
                 min="0"
@@ -199,7 +198,7 @@ export default function Catalog() {
                   onChange={(event) => updateParams({ featured: event.target.checked })}
                   className="h-4 w-4 accent-ember-500"
                 />
-                <span className="text-xs text-body">Solo destacados</span>
+                <span className="text-xs text-body">Featured only</span>
               </label>
 
               <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-flare-500/35 bg-flare-500/8 px-3.5 py-3 transition-colors hover:border-flare-500/60">
@@ -210,7 +209,7 @@ export default function Catalog() {
                   className="h-4 w-4 accent-flare-400"
                 />
                 <span className="text-xs font-medium text-accent-2">
-                  🔥 Solo ofertas flash
+                  Deals only
                 </span>
               </label>
             </div>
@@ -221,7 +220,7 @@ export default function Catalog() {
                 onClick={() => setSearchParams({}, { replace: true })}
                 className="btn-quiet w-full justify-center py-2 text-xs"
               >
-                Limpiar filtros
+                Clear filters
               </button>
             )}
           </div>
@@ -252,11 +251,11 @@ export default function Catalog() {
             <div className="flex flex-col items-center justify-center rounded-xl border border-danger/30 bg-danger/8 px-6 py-16 text-center">
               <IconAlert className="h-9 w-9 text-danger" />
               <p className="mt-4 font-display text-sm font-semibold text-strong">
-                No pudimos cargar el catalogo
+                We couldn't load the shop
               </p>
               <p className="mt-1.5 max-w-sm text-xs text-muted">{error}</p>
               <button type="button" onClick={reload} className="btn-ember mt-5">
-                Reintentar
+                Try again
               </button>
             </div>
           )}
@@ -275,7 +274,7 @@ export default function Catalog() {
                 <IconBox className="h-6 w-6 text-faint" />
               </span>
               <p className="mt-5 font-display text-sm font-semibold   text-strong">
-                Sin resultados
+                No results
               </p>
               <p className="mt-2 max-w-sm text-sm text-muted">
                 No encontramos productos que coincidan con tu busqueda. Prueba con
@@ -286,7 +285,7 @@ export default function Catalog() {
                 onClick={() => setSearchParams({}, { replace: true })}
                 className="btn-ember mt-6"
               >
-                Limpiar filtros
+                Clear filters
               </button>
             </div>
           )}

@@ -240,7 +240,7 @@ export default function Admin() {
         <div className="flex gap-6" role="tablist">
           {[
             { id: 'pedidos', label: 'Pedidos' },
-            { id: 'productos', label: 'Productos' },
+            { id: 'productos', label: 'Products' },
           ].map((item) => (
             <button
               key={item.id}
@@ -324,7 +324,7 @@ export default function Admin() {
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
           {
-            label: 'Productos',
+            label: 'Products',
             value: formatNumber(stats.total),
             Icon: IconBox,
             tone: 'text-accent',

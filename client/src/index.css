@@ -26,17 +26,17 @@
 @theme {
   /* --- Acento principal "ember": naranja de senalizacion --- */
   /* Stack Technology: azul de marca, azul marino y amarillo de oferta */
-  --color-navy-900: #0b1b3a;
-  --color-navy-800: #12264d;
-  --color-amber-400: #ffb81c;
-  --color-amber-300: #ffd166;
-  --color-ember-100: #e8eeff;
-  --color-ember-200: #c9d6ff;
-  --color-ember-300: #8fa9ff;
-  --color-ember-400: #4c78ff;
-  --color-ember-500: #1f5eff;
-  --color-ember-600: #1747cc;
-  --color-ember-700: #10328f;
+  --color-navy-900: #070a12;
+  --color-navy-800: #0e1322;
+  --color-amber-400: #22e1ff;
+  --color-amber-300: #7ef0ff;
+  --color-ember-100: #efeaff;
+  --color-ember-200: #ddd3ff;
+  --color-ember-300: #b3a3ff;
+  --color-ember-400: #7a5cff;
+  --color-ember-500: #5b3cff;
+  --color-ember-600: #4527e0;
+  --color-ember-700: #2f1aa0;
 
   /* --- Acento secundario "flare": cobre --- */
   --color-flare-200: #cfe0ff;
@@ -59,7 +59,7 @@
   --color-strike: #ef4444;
 
   /* --- Tipografia --- */
-  --font-display: 'Archivo Variable', 'Inter Variable', ui-sans-serif, system-ui,
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui,
     sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     sans-serif;
@@ -172,7 +172,7 @@
   --line: rgb(20 40 80 / 0.1);
   --line-strong: rgb(20 40 80 / 0.2);
 
-  --text-strong: #0b1b3a;
+  --text-strong: #0a0d16;
   --text-body: #334155;
   --text-muted: #64748b;
   --text-faint: #94a3b8;
@@ -626,4 +626,31 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ------------------------------------------------------------
+   Stack Technology US - piezas de la portada "tech"
+   ------------------------------------------------------------ */
+.tech-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%);
+}
+.tech-glow {
+  background:
+    radial-gradient(40% 50% at 70% 45%, rgb(91 60 255 / 0.45), transparent 70%),
+    radial-gradient(30% 40% at 85% 70%, rgb(34 225 255 / 0.28), transparent 70%);
+}
+.text-shine {
+  background: linear-gradient(90deg, #22e1ff, #7a5cff 55%, #22e1ff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-shine { animation: none; }
 }

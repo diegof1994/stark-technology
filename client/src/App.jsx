@@ -59,8 +59,8 @@ export default function App() {
             <Suspense fallback={<div className="min-h-[60vh]" />}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />
-              <Route path="/catalogo" element={<Catalog />} />
-              <Route path="/producto/:id" element={<ProductDetail />} />
+              <Route path="/shop" element={<Catalog />} />
+              <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

@@ -1,8 +1,8 @@
 # ============================================================
-#  Stark Technology - Configuracion de despliegue en Render
+#  Stack Technology - Configuracion de despliegue en Render
 #
-#  - stark-technology-api : Web Service (Node.js / Express)
-#  - stark-technology-web : Static Site (React + Vite)
+#  - stack-technology-api : Web Service (Node.js / Express)
+#  - stack-technology-web : Static Site (React + Vite)
 #
 #  Uso: "New" > "Blueprint" > apuntar a este repositorio.
 # ============================================================
@@ -12,7 +12,7 @@ services:
   #  API REST - Node.js + Express
   # ------------------------------------------------------------
   - type: web
-    name: stark-technology-api
+    name: stack-technology-api
     runtime: node
     plan: free
     region: oregon
@@ -28,7 +28,7 @@ services:
         value: 10000
       # Origenes permitidos por CORS (frontend estatico + desarrollo local)
       - key: CLIENT_URL
-        value: https://stark-technology-web.onrender.com
+        value: https://stack-technology-web.onrender.com
       # Token de administracion del ABM: se genera de forma segura
       - key: ADMIN_TOKEN
         generateValue: true
@@ -39,13 +39,13 @@ services:
       - key: MERCADO_PAGO_PUBLIC_KEY
         sync: false
       - key: PUBLIC_URL
-        value: https://stark-technology-web.onrender.com
+        value: https://stack-technology-web.onrender.com
 
   # ------------------------------------------------------------
   #  Frontend estatico - React + Vite + Tailwind
   # ------------------------------------------------------------
   - type: web
-    name: stark-technology-web
+    name: stack-technology-web
     runtime: static
     branch: main
     buildCommand: cd client && npm install && npm run build
@@ -59,9 +59,6 @@ services:
     envVars:
       # URL publica de la API (el servicio web de arriba)
       - key: VITE_API_URL
-        value: https://stark-technology-api.onrender.com
-      # Token de administrador para el panel ABM
-      - key: VITE_ADMIN_TOKEN
-        sync: false
+        value: https://stack-technology-api.onrender.com
       - key: VITE_MERCADO_PAGO_PUBLIC_KEY
         sync: false

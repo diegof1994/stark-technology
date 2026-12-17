@@ -16,11 +16,11 @@ import { IconAlert, IconArrowRight, IconClose, IconLock, IconShield } from './Ic
  * - Sin credenciales, el backend responde en modo sandbox y se muestra un
  * checkout simulado local para completar el flujo de prueba.
  */
-const PROVINCES = [
-  'Buenos Aires', 'CABA', 'Catamarca', 'Chaco', 'Chubut', 'Cordoba', 'Corrientes',
-  'Entre Rios', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones',
-  'Neuquen', 'Rio Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe',
-  'Santiago del Estero', 'Tierra del Fuego', 'Tucuman',
+const STATES = [
+  'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA',
+  'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM',
+  'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA',
+  'WV', 'WI', 'WY',
 ];
 
 /** Campo de formulario con etiqueta. */
@@ -92,26 +92,22 @@ export default function CheckoutModal({ open, onClose }) {
 
     const digits = (value) => value.replace(/\D/g, '');
     if (!form.name.trim() || !form.surname.trim()) {
-      setError('Completa tu nombre y apellido.');
+      setError('Please enter your first and last name.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError('El email no tiene un formato valido.');
+      setError('Please enter a valid email.');
       return;
     }
     if (digits(form.phone).length < 8) {
-      setError('Ingresa un telefono valido (con codigo de area).');
-      return;
-    }
-    if (digits(form.dni).length < 7 || digits(form.dni).length > 9) {
-      setError('Ingresa un DNI valido.');
+      setError('Please enter a valid phone number.');
       return;
     }
     if (
       form.method === 'envio' &&
-      ['street', 'number', 'city', 'province', 'zip'].some((key) => !form[key].trim())
+      ['street', 'city', 'province', 'zip'].some((key) => !form[key].trim())
     ) {
-      setError('Completa la direccion de envio.');
+      setError('Please complete your shipping address.');
       return;
     }
 
@@ -148,7 +144,7 @@ export default function CheckoutModal({ open, onClose }) {
       });
 
       if (!payload?.initPoint) {
-        throw new Error('La pasarela de pagos no devolvio una URL de checkout.');
+        throw new Error('The payment gateway did not return a checkout URL.');
       }
 
       // Guarda el pedido en sesion para recuperarlo al volver del checkout.
@@ -175,8 +171,8 @@ export default function CheckoutModal({ open, onClose }) {
       window.location.href = payload.initPoint;
     } catch (err) {
       setStep('error');
-      setError(err.message || 'No se pudo generar la preferencia de pago.');
-      toast.error('Error al iniciar el pago');
+      setError(err.message || 'We could not start the payment. Please try again.');
+      toast.error('Payment could not start');
     }
   };
 
@@ -206,16 +202,16 @@ export default function CheckoutModal({ open, onClose }) {
             <header className="flex shrink-0 items-center justify-between border-b border-line px-5 py-4 sm:px-6">
               <div>
                 <h2 className="font-display text-base font-bold tracking-tight text-strong">
-                  Finalizar compra
+                  Checkout
                 </h2>
                 <p className="mt-0.5 text-xs text-faint">
-                  Pago procesado por Mercado Pago
+                  Secure checkout
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Cerrar checkout"
+                aria-label="Close checkout"
                 className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface-2 text-muted transition-colors hover:border-danger/50 hover:text-danger"
               >
                 <IconClose className="h-4 w-4" />
@@ -229,26 +225,24 @@ export default function CheckoutModal({ open, onClose }) {
                 className="min-w-0 space-y-5 border-b border-line p-5 sm:p-6 md:border-b-0 md:border-r"
               >
                 <div>
-                  <h3 className="eyebrow">Compra rapida, sin crear cuenta</h3>
+                  <h3 className="eyebrow">Fast checkout, no account needed</h3>
                   <p className="mt-1.5 text-xs text-muted">
-                    Solo necesitamos tus datos para el comprobante y el envio.
+                    We only need your details for the receipt and the delivery.
                   </p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Nombre *" value={form.name} onChange={updateField('name')} autoComplete="given-name" />
-                  <Field label="Apellido *" value={form.surname} onChange={updateField('surname')} autoComplete="family-name" />
-                  <Field label="Email *" type="email" value={form.email} onChange={updateField('email')} autoComplete="email" placeholder="tu@email.com" />
-                  <Field label="Telefono *" type="tel" value={form.phone} onChange={updateField('phone')} autoComplete="tel" placeholder="11 1234 5678" />
-                  <Field label="DNI *" inputMode="numeric" value={form.dni} onChange={updateField('dni')} placeholder="Sin puntos" />
+                  <Field label="First name *" value={form.name} onChange={updateField('name')} autoComplete="given-name" />
+                  <Field label="Last name *" value={form.surname} onChange={updateField('surname')} autoComplete="family-name" />
+                  <Field label="Email *" type="email" value={form.email} onChange={updateField('email')} autoComplete="email" placeholder="you@email.com" />
+                  <Field label="Phone *" type="tel" value={form.phone} onChange={updateField('phone')} autoComplete="tel" placeholder="(555) 123-4567" />
                 </div>
 
                 <fieldset>
-                  <legend className="eyebrow">Entrega</legend>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <legend className="eyebrow">Delivery</legend>
+                  <div className="mt-3 grid gap-2">
                     {[
-                      { id: 'envio', title: 'Envio a domicilio', text: cartShipping === 0 ? 'Gratis' : formatPrice(cartShipping) },
-                      { id: 'retiro', title: 'Retiro en persona', text: 'Gratis · coordinamos por WhatsApp' },
+                      { id: 'envio', title: 'Standard shipping from a US warehouse', text: cartShipping === 0 ? 'Free' : formatPrice(cartShipping) },
                     ].map((option) => (
                       <label
                         key={option.id}
@@ -275,21 +269,20 @@ export default function CheckoutModal({ open, onClose }) {
 
                 {form.method === 'envio' && (
                   <div className="grid grid-cols-6 gap-4">
-                    <Field className="col-span-4" label="Calle *" value={form.street} onChange={updateField('street')} autoComplete="address-line1" />
-                    <Field className="col-span-2" label="Numero *" value={form.number} onChange={updateField('number')} />
-                    <Field className="col-span-3" label="Piso / Depto" value={form.apartment} onChange={updateField('apartment')} autoComplete="address-line2" />
-                    <Field className="col-span-3" label="Codigo postal *" value={form.zip} onChange={updateField('zip')} autoComplete="postal-code" />
-                    <Field className="col-span-6 sm:col-span-3" label="Localidad *" value={form.city} onChange={updateField('city')} autoComplete="address-level2" />
-                    <label className="col-span-6 block sm:col-span-3">
-                      <span className="mb-1.5 block text-xs font-medium text-body">Provincia *</span>
-                      <select value={form.province} onChange={updateField('province')} className="field">
-                        <option value="">Elegi...</option>
-                        {PROVINCES.map((province) => (
+                    <Field className="col-span-6" label="Street address *" value={form.street} onChange={updateField('street')} autoComplete="address-line1" />
+                    <Field className="col-span-6" label="Apt, suite (optional)" value={form.apartment} onChange={updateField('apartment')} autoComplete="address-line2" />
+                    <Field className="col-span-6 sm:col-span-3" label="City *" value={form.city} onChange={updateField('city')} autoComplete="address-level2" />
+                    <Field className="col-span-3 sm:col-span-1" label="ZIP *" value={form.zip} onChange={updateField('zip')} autoComplete="postal-code" />
+                    <label className="col-span-3 block sm:col-span-2">
+                      <span className="mb-1.5 block text-xs font-medium text-body">State *</span>
+                      <select value={form.province} onChange={updateField('province')} className="field" autoComplete="address-level1">
+                        <option value="">Select...</option>
+                        {STATES.map((province) => (
                           <option key={province}>{province}</option>
                         ))}
                       </select>
                     </label>
-                    <Field className="col-span-6" label="Indicaciones para la entrega" value={form.notes} onChange={updateField('notes')} placeholder="Opcional" />
+                    <Field className="col-span-6" label="Delivery notes" value={form.notes} onChange={updateField('notes')} placeholder="Optional" />
                   </div>
                 )}
 
@@ -308,12 +301,12 @@ export default function CheckoutModal({ open, onClose }) {
                   {step === 'loading' ? (
                     <>
                       <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-on-accent/30 border-t-on-accent" />
-                      Generando preferencia...
+                      Starting secure payment...
                     </>
                   ) : (
                     <>
                       <IconLock className="h-4 w-4" />
-                      Pagar {formatPrice(total)}
+                      Pay {formatPrice(total)}
                       <IconArrowRight className="h-4 w-4" />
                     </>
                   )}
@@ -321,13 +314,13 @@ export default function CheckoutModal({ open, onClose }) {
 
                 <p className="flex items-center justify-center gap-2 text-xs text-faint">
                   <IconShield className="h-3.5 w-3.5 text-success" />
-                  Transaccion cifrada y protegida
+                  Encrypted and secure
                 </p>
               </form>
 
               {/* --- Resumen --- */}
               <aside className="min-w-0 bg-surface-2/50 p-5 pb-8 sm:p-6">
-                <h3 className="eyebrow">Resumen del pedido</h3>
+                <h3 className="eyebrow">Order summary</h3>
 
                 <ul className="mt-5 space-y-3.5">
                   {items.map((item) => (
@@ -363,7 +356,7 @@ export default function CheckoutModal({ open, onClose }) {
                   {savings > 0 && (
                     <div className="flex justify-between rounded-lg border border-savings-500/30 bg-savings-500/10 px-3 py-2">
                       <dt className="text-xs text-savings-ink">
-                        Ahorro en ofertas flash
+                        Deal savings
                       </dt>
                       <dd className="text-[11px] font-bold text-savings-ink tabular">
                         -{formatPrice(savings)}
@@ -375,9 +368,9 @@ export default function CheckoutModal({ open, onClose }) {
                     <dd className="text-body tabular">{formatPrice(subtotal)}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-muted">Envio</dt>
+                    <dt className="text-muted">Shipping</dt>
                     <dd className="text-body tabular">
-                      {shipping === 0 ? 'Gratis' : formatPrice(shipping)}
+                      {shipping === 0 ? 'Free' : formatPrice(shipping)}
                     </dd>
                   </div>
                   <div className="flex items-end justify-between border-t border-line pt-3">

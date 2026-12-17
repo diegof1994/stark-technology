@@ -8,12 +8,12 @@ import { IconBolt, IconHeadset, IconShield, IconTruck } from './Icons.jsx';
  */
 export default function TrustTicker({ className = '' }) {
   const items = [
-    { Icon: IconTruck, label: 'Envio gratis en compras +$150.000' },
-    { Icon: IconShield, label: 'Garantia extendida hasta 36 meses' },
-    { Icon: IconBolt, label: 'Despachamos en 24hs habiles' },
-    { Icon: IconHeadset, label: 'Atencion por WhatsApp' },
-    { Icon: IconShield, label: 'Negocio familiar' },
-    { Icon: IconTruck, label: 'Pagos con Mercado Pago' },
+    { Icon: IconTruck, label: 'Free US shipping over $49' },
+    { Icon: IconShield, label: '30-day returns' },
+    { Icon: IconBolt, label: 'Ships from US warehouses' },
+    { Icon: IconHeadset, label: 'Real humans on support' },
+    { Icon: IconShield, label: 'Secure checkout' },
+    { Icon: IconTruck, label: 'Pay with PayPal or card' },
   ];
 
   const Row = ({ duplicate = false }) => (

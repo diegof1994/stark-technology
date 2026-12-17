@@ -73,11 +73,9 @@ export const flashPricing = (product) => {
  * para que el mensaje no cambie en cada render.
  */
 export const URGENCY_MESSAGES = [
-  '¡El descuento de tu vida!',
-  '¡Solo por hoy - 24h corriendo!',
-  'Últimas unidades a este precio',
-  '¡Precio relámpago!',
-  '¡No va a durar!',
+  'Deal price',
+  'Price drop',
+  'Limited-time price',
 ];
 
 /**

@@ -9,7 +9,7 @@ import { flashPricing } from '../utils/flash.js';
 import { IconClose, IconMinus, IconPlus } from './Icons.jsx';
 
 const INSTALLMENTS = 6;
-const FREE_SHIPPING_FROM = 150000;
+const FREE_SHIPPING_FROM = 49;
 
 /**
  * QuickView - Vista rapida de un producto en un modal.
@@ -52,14 +52,14 @@ export default function QuickView({ product, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`Vista rapida: ${product.name}`}
+        aria-label={`Quick view: ${product.name}`}
         onClick={(event) => event.stopPropagation()}
         className="relative grid max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-surface-1 shadow-panel sm:grid-cols-2 sm:rounded-2xl"
       >
         <button
           type="button"
           onClick={onClose}
-          aria-label="Cerrar vista rapida"
+          aria-label="Close quick view"
           className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface-1/90 text-strong shadow-card hover:bg-surface-2"
         >
           <IconClose className="h-4 w-4" />
@@ -95,10 +95,9 @@ export default function QuickView({ product, onClose }) {
               {formatPrice(product.price)}
             </p>
             <p className="mt-1 text-sm text-success">
-              {INSTALLMENTS} cuotas sin interes de {formatPrice(product.price / INSTALLMENTS)}
             </p>
             {product.price >= FREE_SHIPPING_FROM && (
-              <p className="text-sm font-semibold text-success">Envio gratis</p>
+              <p className="text-sm font-semibold text-success">Free shipping</p>
             )}
           </div>
 
@@ -110,7 +109,7 @@ export default function QuickView({ product, onClose }) {
             <div className="flex items-center rounded-full border border-line-strong">
               <button
                 type="button"
-                aria-label="Restar unidad"
+                aria-label="Remove one"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 className="grid h-10 w-10 place-items-center text-muted hover:text-accent"
               >
@@ -119,7 +118,7 @@ export default function QuickView({ product, onClose }) {
               <span className="w-8 text-center text-sm font-semibold tabular">{quantity}</span>
               <button
                 type="button"
-                aria-label="Sumar unidad"
+                aria-label="Add one"
                 onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
                 className="grid h-10 w-10 place-items-center text-muted hover:text-accent"
               >
@@ -132,16 +131,16 @@ export default function QuickView({ product, onClose }) {
               disabled={outOfStock}
               className="btn-ember h-10 flex-1"
             >
-              {outOfStock ? 'Sin stock' : 'Agregar al carrito'}
+              {outOfStock ? 'Sold out' : 'Add to cart'}
             </button>
           </div>
 
           <Link
-            to={`/producto/${product.id}`}
+            to={`/product/${product.id}`}
             onClick={onClose}
             className="mt-4 text-center text-sm font-medium text-accent hover:underline"
           >
-            Ver detalle completo
+            See full details
           </Link>
         </div>
       </div>

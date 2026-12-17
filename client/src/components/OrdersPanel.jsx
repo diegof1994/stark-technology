@@ -75,7 +75,7 @@ export default function OrdersPanel() {
     <section className="mt-8">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm text-muted">
-          {loading ? 'Cargando...' : `${orders.length} pedido${orders.length === 1 ? '' : 's'}`}
+          {loading ? 'Loading...' : `${orders.length} pedido${orders.length === 1 ? '' : 's'}`}
         </p>
         <button type="button" onClick={load} className="btn-ghost !px-3.5 !py-2">
           <IconRefresh className="h-3.5 w-3.5" />

@@ -13,8 +13,8 @@ import {
 } from '../data/orders.js';
 
 /** Reglas de envio (deben coincidir con el carrito del frontend). */
-export const FREE_SHIPPING_FROM = 150000;
-export const SHIPPING_COST = 9900;
+export const FREE_SHIPPING_FROM = 49;
+export const SHIPPING_COST = 4.99;
 
 const clean = (value, max = 120) => String(value ?? '').trim().slice(0, max);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,13 +45,12 @@ const validateCheckout = (body = {}) => {
     notes: clean(rawShip.notes, 200),
   };
 
-  if (!buyer.name || !buyer.surname) return { error: 'Completa tu nombre y apellido.' };
-  if (!EMAIL_RE.test(buyer.email)) return { error: 'Ingresa un email valido.' };
-  if (buyer.phone.replace(/\D/g, '').length < 8) return { error: 'Ingresa un telefono valido.' };
-  if (buyer.dni.length < 7 || buyer.dni.length > 9) return { error: 'Ingresa un DNI valido.' };
+  if (!buyer.name || !buyer.surname) return { error: 'Please enter your first and last name.' };
+  if (!EMAIL_RE.test(buyer.email)) return { error: 'Please enter a valid email.' };
+  if (buyer.phone.replace(/\D/g, '').length < 8) return { error: 'Please enter a valid phone number.' };
   if (method === 'envio') {
-    const missing = ['street', 'number', 'city', 'province', 'zip'].filter((key) => !shipping[key]);
-    if (missing.length) return { error: 'Completa la direccion de envio.' };
+    const missing = ['street', 'city', 'province', 'zip'].filter((key) => !shipping[key]);
+    if (missing.length) return { error: 'Please complete your shipping address.' };
   }
   return { buyer, shipping };
 };
@@ -81,7 +80,7 @@ const buildItems = (items = []) =>
     title: String(item.name ?? 'Producto Stack Technology').slice(0, 120),
     description: String(item.description ?? item.category ?? '').slice(0, 250),
     quantity: Math.max(1, Math.trunc(Number(item.quantity ?? item.qty ?? 1))),
-    currency_id: 'ARS',
+    currency_id: 'USD',
     unit_price: Math.max(0, Number(item.price ?? 0)),
     picture_url: item.image || undefined,
   }));
@@ -107,7 +106,7 @@ router.post(
       return res.status(400).json({
         ok: false,
         error: 'VALIDATION_ERROR',
-        message: 'El carrito esta vacio. Agrega al menos un producto.',
+        message: 'Your cart is empty. Add at least one product.',
       });
     }
 
@@ -125,7 +124,7 @@ router.post(
         return res.status(400).json({
           ok: false,
           error: 'PRODUCT_NOT_FOUND',
-          message: 'Uno de los productos ya no esta disponible. Actualiza el carrito.',
+          message: 'One of the products is no longer available. Please update your cart.',
         });
       }
       resolved.push({ ...product, quantity: item.quantity ?? item.qty ?? 1 });
@@ -142,7 +141,7 @@ router.post(
         title: 'Envio a domicilio',
         description: 'Costo de envio',
         quantity: 1,
-        currency_id: 'ARS',
+        currency_id: 'USD',
         unit_price: shippingCost,
       });
     }
@@ -222,9 +221,9 @@ router.post(
           payer: {
             name: payer.name || 'Cliente Stack Technology',
             surname: payer.surname || '',
-            email: payer.email || 'comprador@starktechnology.com',
+            email: payer.email || 'buyer@stacktechnology.store',
             phone: normalizePhone(payer.phone),
-            identification: { type: 'DNI', number: payer.dni },
+            ...(payer.dni ? { identification: { type: 'DNI', number: payer.dni } } : {}),
           },
           back_urls: backUrls,
           auto_return: 'approved',

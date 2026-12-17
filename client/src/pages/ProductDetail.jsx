@@ -16,9 +16,8 @@ import ProductCard from '../components/ProductCard.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { discountPercent, formatPrice } from '../utils/format.js';
-import { flashPricing, nextDeadline } from '../utils/flash.js';
+import { flashPricing } from '../utils/flash.js';
 import FlashBadge from '../components/FlashBadge.jsx';
-import FlashCountdown from '../components/FlashCountdown.jsx';
 import FlashPrice from '../components/FlashPrice.jsx';
 import FlashUrgency from '../components/FlashUrgency.jsx';
 import StruckPrice from '../components/StruckPrice.jsx';
@@ -85,7 +84,7 @@ export default function ProductDetail() {
   const handleAdd = () => {
     if (!product) return;
     if (product.stock <= 0) {
-      toast.warning('Producto sin stock');
+      toast.warning('This product is sold out');
       return;
     }
     addItem(product, quantity);
@@ -125,11 +124,11 @@ export default function ProductDetail() {
           <IconAlert className="h-6 w-6 text-danger" />
         </span>
         <h1 className="mt-5 font-display text-lg font-bold tracking-tight text-strong">
-          Producto no encontrado
+          Product not found
         </h1>
         <p className="mt-2 text-sm text-muted">{error}</p>
-        <Link to="/catalogo" className="btn-ember mt-6">
-          Volver al catalogo
+        <Link to="/shop" className="btn-ember mt-6">
+          Back to shop
         </Link>
       </div>
     );
@@ -140,15 +139,15 @@ export default function ProductDetail() {
       {/* --- Migas de pan --- */}
       <nav className="flex flex-wrap items-center gap-2  text-[10px]   text-faint">
         <Link to="/" className="transition-colors hover:text-accent">
-          Inicio
+          Home
         </Link>
         <span className="text-line-strong">/</span>
-        <Link to="/catalogo" className="transition-colors hover:text-accent">
-          Catalogo
+        <Link to="/shop" className="transition-colors hover:text-accent">
+          Shop
         </Link>
         <span className="text-line-strong">/</span>
         <Link
-          to={`/catalogo?category=${product.category}`}
+          to={`/shop?category=${product.category}`}
           className="transition-colors hover:text-accent"
         >
           {product.categoryLabel || product.category}
@@ -169,10 +168,9 @@ export default function ProductDetail() {
           <div className="flex flex-wrap items-center gap-3">
             <FlashBadge product={product} className="!px-3 !py-1.5 !text-xs" />
             <span className="font-display text-sm font-semibold tracking-tight text-strong">
-              -{flash.discount}% OFF en esta unidad
+              {flash.discount}% off, holiday deal
             </span>
           </div>
-          <FlashCountdown deadline={nextDeadline()} />
         </motion.div>
       )}
 
@@ -206,7 +204,7 @@ export default function ProductDetail() {
               {product.stock <= 0 && (
                 <div className="absolute inset-0 grid place-items-center bg-overlay/75 backdrop-blur-[2px]">
                   <span className="rounded-lg border border-danger/40 bg-danger/12 px-5 py-2.5 font-display text-xs font-bold   text-danger">
-                    Sin stock
+                    Sold out
                   </span>
                 </div>
               )}
@@ -220,7 +218,7 @@ export default function ProductDetail() {
                   key={image}
                   type="button"
                   onClick={() => setActiveImage(index)}
-                  aria-label={`Ver vista ${index + 1}`}
+                  aria-label={`See view ${index + 1}`}
                   aria-pressed={activeImage === index}
                   className={`h-20 w-20 shrink-0 overflow-hidden rounded-lg border transition-all ${
                     activeImage === index
@@ -258,6 +256,7 @@ export default function ProductDetail() {
           </h1>
 
           {/* --- Rating --- */}
+          {product.reviews > 0 && (
           <div className="mt-3 flex items-center gap-2.5">
             <span className="flex items-center gap-0.5">
               {Array.from({ length: 5 }).map((_, index) => (
@@ -274,9 +273,10 @@ export default function ProductDetail() {
             </span>
             <span className="text-[11px] text-muted tabular">
               {Number(product.rating ?? 0).toFixed(1)} &middot; {product.reviews ?? 0}{' '}
-              resenas
+              reviews
             </span>
           </div>
+          )}
 
           {/* --- Precio --- */}
           {flash ? (
@@ -288,9 +288,8 @@ export default function ProductDetail() {
               </div>
 
               <p className="mt-3  text-[10px] font-light   text-muted">
-                Precio con IVA &middot; 3 y 6 cuotas sin interes &middot;{' '}
                 <span className="text-savings-ink">
-                  -{flash.discount}% sobre el precio de lista
+                  {flash.discount}% off the list price
                 </span>
               </p>
             </div>
@@ -306,13 +305,13 @@ export default function ProductDetail() {
                       {formatPrice(product.compareAtPrice)}
                     </StruckPrice>
                     <span className="rounded-md border border-accent-2/30 bg-accent-2/10 px-2.5 py-1  text-[10px] font-normal   text-accent-2">
-                      Ahorras {formatPrice(product.compareAtPrice - product.price)}
+                      You save {formatPrice(product.compareAtPrice - product.price)}
                     </span>
                   </>
                 )}
               </div>
               <p className="mt-2.5  text-[10px] font-light   text-muted">
-                Precio con IVA &middot; 3 y 6 cuotas sin interes
+                Taxes calculated at checkout
               </p>
             </div>
           )}
@@ -346,7 +345,7 @@ export default function ProductDetail() {
                   type="button"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                   disabled={quantity <= 1}
-                  aria-label="Disminuir cantidad"
+                  aria-label="Decrease quantity"
                   className="grid h-11 w-11 place-items-center rounded-l-full text-muted transition-colors hover:text-accent disabled:opacity-30"
                 >
                   &minus;
@@ -360,7 +359,7 @@ export default function ProductDetail() {
                     setQuantity((value) => Math.min(product.stock || 99, value + 1))
                   }
                   disabled={quantity >= (product.stock || 99)}
-                  aria-label="Aumentar cantidad"
+                  aria-label="Increase quantity"
                   className="grid h-11 w-11 place-items-center rounded-r-full text-muted transition-colors hover:text-accent disabled:opacity-30"
                 >
                   +
@@ -374,7 +373,7 @@ export default function ProductDetail() {
                 className={`btn-ember flex-1 !py-3.5 ${flash ? 'btn-flash' : ''}`}
               >
                 <IconCart className="h-4 w-4" />
-                {product.stock > 0 ? 'Agregar al carrito' : 'Sin stock'}
+                {product.stock > 0 ? 'Add to cart' : 'Sold out'}
               </button>
             </div>
 
@@ -401,9 +400,9 @@ export default function ProductDetail() {
                   }`}
                 >
                   {product.stock <= 0
-                    ? 'Producto agotado'
+                    ? 'Sold out'
                     : product.stock <= 10
-                      ? `Solo quedan ${product.stock} unidades`
+                      ? `Only ${product.stock} left`
                       : `${product.stock} unidades disponibles`}
                 </p>
               </div>
@@ -413,9 +412,9 @@ export default function ProductDetail() {
           {/* --- Beneficios --- */}
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
-              { Icon: IconShield, text: 'Garantia de fabrica' },
-              { Icon: IconTruck, text: 'Envio gratis +$150.000' },
-              { Icon: IconCheck, text: 'Atencion por WhatsApp' },
+              { Icon: IconShield, text: '30-day returns' },
+              { Icon: IconTruck, text: 'Free US shipping over $49' },
+              { Icon: IconCheck, text: 'Real humans on support' },
             ].map(({ Icon, text }) => (
               <li key={text} className="flex items-center gap-2 text-xs text-muted">
                 <Icon className="h-4 w-4 shrink-0 text-accent" />
@@ -431,9 +430,9 @@ export default function ProductDetail() {
           ========================================================== */}
       {related.length > 0 && (
         <section className="mt-24">
-          <p className="eyebrow">Tambien te puede interesar</p>
+          <p className="eyebrow">You may also like</p>
           <h2 className="mt-2 font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold tracking-[-0.02em] text-strong">
-            De la misma categoria
+            From the same category
           </h2>
 
           <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -444,10 +443,10 @@ export default function ProductDetail() {
 
           <button
             type="button"
-            onClick={() => navigate(`/catalogo?category=${product.category}`)}
+            onClick={() => navigate(`/shop?category=${product.category}`)}
             className="btn-ghost mt-8"
           >
-            Ver toda la categoria
+            See the whole category
             <IconArrowRight className="h-3.5 w-3.5" />
           </button>
         </section>

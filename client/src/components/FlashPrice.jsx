@@ -55,7 +55,7 @@ export default function FlashPrice({ product, size = 'card', showSavings = true 
           className="inline-flex w-fit items-center gap-1 rounded-md border border-savings-500/35 bg-savings-500/10 px-2 py-0.5  text-[10px] font-normal   text-savings-ink"
           data-testid="flash-savings"
         >
-          Ahorras {formatPrice(pricing.savings)}
+          You save {formatPrice(pricing.savings)}
         </span>
       )}
     </div>

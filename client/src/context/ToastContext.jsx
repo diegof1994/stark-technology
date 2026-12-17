@@ -92,7 +92,7 @@ function ToastViewport({ toasts, onDismiss }) {
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              aria-label="Cerrar notificacion"
+              aria-label="Close notification"
               className="shrink-0 text-faint transition-colors hover:text-body"
             >
               <svg

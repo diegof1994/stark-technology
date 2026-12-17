@@ -9,7 +9,7 @@ import { FALLBACK_IMAGE } from '../utils/fallbackImage.js';
 import { flashPricing } from '../utils/flash.js';
 
 export const INSTALLMENTS = 6;
-export const FREE_SHIPPING_FROM = 150000;
+export const FREE_SHIPPING_FROM = 49;
 
 /**
  * ProductCard - Tarjeta de producto estilo tienda convencional.
@@ -43,7 +43,7 @@ export default function ProductCard({ product }) {
       <button
         type="button"
         onClick={() => setQuickOpen(true)}
-        aria-label={`Vista rapida de ${product.name}`}
+        aria-label={`Quick view: ${product.name}`}
         className="relative block aspect-square w-full overflow-hidden bg-surface-2"
       >
         <img
@@ -62,16 +62,16 @@ export default function ProductCard({ product }) {
         )}
         {outOfStock && (
           <span className="absolute inset-x-0 bottom-0 bg-strong/80 py-1.5 text-center text-xs font-semibold text-surface-1">
-            Sin stock
+            Sold out
           </span>
         )}
         <span className="pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-surface-1/95 py-2 text-center text-xs font-semibold text-strong opacity-0 shadow-card transition-opacity duration-200 group-hover:opacity-100">
-          Vista rapida
+          Quick view
         </span>
       </button>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <Link to={`/producto/${product.id}`}>
+        <Link to={`/product/${product.id}`}>
           <h3 className="line-clamp-2 min-h-[2.5rem] font-sans text-[13px] leading-5 sm:text-sm text-strong transition-colors group-hover:text-accent">
             {product.name}
           </h3>
@@ -84,11 +84,8 @@ export default function ProductCard({ product }) {
           <p className="font-display text-lg font-bold text-strong tabular sm:text-[1.4rem]" style={{ fontStretch: '112%' }}>
             {formatPrice(product.price)}
           </p>
-          <p className="mt-0.5 text-[11px] leading-4 text-success sm:text-xs">
-            {INSTALLMENTS} cuotas sin interes de {formatPrice(product.price / INSTALLMENTS)}
-          </p>
-          {freeShipping && <p className="mt-0.5 text-xs font-semibold text-success">Envio gratis</p>}
-          {lastUnits && <p className="mt-0.5 text-xs text-warning">Ultimas unidades</p>}
+          {freeShipping && <p className="mt-0.5 text-xs font-semibold text-success">Free shipping</p>}
+          {lastUnits && <p className="mt-0.5 text-xs text-warning">Only a few left</p>}
         </div>
 
         <div className="mt-auto pt-3 sm:pt-4">
@@ -96,10 +93,10 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={handleAdd}
           disabled={outOfStock}
-          aria-label={`Agregar ${product.name} al carrito`}
+          aria-label={`Add ${product.name} to cart`}
           className="w-full rounded-full border border-accent px-2 py-2 text-xs font-semibold sm:text-sm text-accent transition hover:bg-accent hover:text-on-accent disabled:cursor-not-allowed disabled:border-line disabled:text-faint disabled:hover:bg-transparent"
         >
-          {outOfStock ? 'Sin stock' : 'Agregar al carrito'}
+          {outOfStock ? 'Sold out' : 'Add to cart'}
         </button>
         </div>
       </div>
